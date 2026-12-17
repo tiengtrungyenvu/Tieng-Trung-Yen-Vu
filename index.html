@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cổng Bài Ôn Tập · Tiếng Trung Yến Vũ</title>
+  <style>
+    :root{
+      --bg:#f8f6f2;
+      --card:#ffffff;
+      --ink:#1e293b;
+      --muted:#64748b;
+      --line:#e5e0d8;
+      --brand:#b91c1c;
+      --brand-dark:#991b1b;
+      --brand-soft:#fef2f2;
+      --jade:#0f766e;
+      --jade-soft:#f0fdfa;
+      --amber:#b45309;
+      --amber-soft:#fffbeb;
+      --radius:14px;
+      --shadow:0 4px 18px rgba(15,23,42,.06);
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+    }
+    .topbar{
+      background:linear-gradient(135deg,#881337 0%,#b91c1c 58%,#c2410c 100%);
+      color:#fff;
+      padding:24px 16px 28px;
+      box-shadow:0 6px 24px rgba(153,27,27,.18);
+    }
+    .wrap{max-width:1080px;margin:0 auto;padding:0 16px;}
+    .brand-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+    .brand-left{display:flex;align-items:center;gap:13px;}
+    .brand-mark{
+      width:48px;height:48px;border-radius:14px;
+      background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+      display:grid;place-items:center;font-size:24px;font-weight:800;flex-shrink:0;
+    }
+    .brand-title{margin:0;font-size:22px;font-weight:800;letter-spacing:-.2px;}
+    .brand-sub{margin:2px 0 0;font-size:13.5px;opacity:.92;}
+    .hub-link{
+      display:inline-flex;align-items:center;gap:6px;
+      padding:8px 14px;border-radius:999px;
+      background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
+      color:#fff;text-decoration:none;font-size:13px;font-weight:600;
+      transition:background .15s ease;
+    }
+    .hub-link:hover{background:rgba(255,255,255,.26);}
+
+    .main{padding:18px 0 48px;}
+
+    .profile-card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:16px 18px;
+      box-shadow:var(--shadow);
+      margin-top:-18px;
+      position:relative;
+    }
+    .profile-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+    .profile-head h2{margin:0;font-size:15.5px;font-weight:700;display:flex;align-items:center;gap:7px;}
+    .profile-head .small{font-size:12.5px;color:var(--muted);}
+    .profile-form{display:grid;grid-template-columns:minmax(170px,1.1fr) minmax(170px,1.3fr) minmax(120px,.7fr) auto;gap:9px;align-items:center;}
+    @media(max-width:740px){
+      .profile-form{grid-template-columns:1fr 1fr;}
+      .profile-form .btn-primary{grid-column:1 / -1;}
+    }
+    .inp{
+      width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;
+      font-size:14px;color:var(--ink);background:#fff;outline:none;transition:border-color .15s;
+      font-family:inherit;
+    }
+    .inp:focus{border-color:var(--brand);}
+    .inp-code{text-transform:uppercase;font-weight:700;letter-spacing:.3px;}
+    .btn-primary{
+      padding:10px 16px;border:none;border-radius:10px;cursor:pointer;
+      background:var(--brand);color:#fff;font-weight:700;font-size:14px;font-family:inherit;
+      white-space:nowrap;transition:background .15s;
+    }
+    .btn-primary:hover{background:var(--brand-dark);}
+    .btn-ghost{
+      padding:6px 11px;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer;
+      background:#fff;color:var(--ink);font-size:12.5px;font-weight:600;font-family:inherit;
+    }
+    .btn-ghost:hover{background:#f8fafc;border-color:#94a3b8;}
+    .status-bar{
+      margin-top:10px;padding:9px 12px;border-radius:10px;font-size:13.5px;
+      display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    }
+    .status-bar.show{display:flex;}
+    .status-ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;}
+    .status-bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;}
+    .status-warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;}
+    .status-wait{background:#f8fafc;border:1px solid #e2e8f0;color:#475569;}
+
+    .controls{
+      margin:20px 0 14px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    }
+    .tabs{display:flex;gap:7px;flex-wrap:wrap;}
+    .tab{
+      padding:8px 13px;border-radius:999px;border:1px solid var(--line);
+      background:#fff;color:#334155;font-size:13.5px;font-weight:600;cursor:pointer;
+      transition:all .15s;font-family:inherit;
+    }
+    .tab:hover{border-color:#cbd5e1;background:#fdfcfb;}
+    .tab.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+    .tab .cnt{opacity:.78;font-weight:500;margin-left:3px;font-size:12px;}
+    .search-box{position:relative;flex:1;min-width:220px;max-width:320px;}
+    .search-box input{padding-left:34px;border-radius:999px;font-size:13.5px;}
+    .search-box::before{content:"🔍";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.65;pointer-events:none;}
+
+    .section{margin-top:22px;}
+    .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:11px;flex-wrap:wrap;}
+    .section-head h3{margin:0;font-size:17px;font-weight:800;color:#0f172a;}
+    .section-head span{font-size:13px;color:var(--muted);}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:12px;}
+    .card{
+      background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+      padding:14px 15px;box-shadow:0 2px 10px rgba(15,23,42,.04);
+      display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+      transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+    }
+    .card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,23,42,.09);border-color:#d6cfc5;}
+    .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+    .lesson-tag{
+      display:inline-flex;align-items:center;gap:5px;
+      font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;
+      background:var(--brand-soft);color:var(--brand);
+    }
+    .card-title{margin:8px 0 0;font-size:17px;font-weight:700;color:#0f172a;line-height:1.35;}
+    .card-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;}
+    .pill{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;}
+    .pill-ok{background:var(--jade-soft);color:var(--jade);border:1px solid #99f6e4;}
+    .pill-ux{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;}
+    .pill-prac{background:#f1f5f9;color:#475569;border:1px solid #e2e8f0;}
+    .card-actions{display:flex;align-items:center;gap:8px;margin-top:4px;}
+    .open-btn{
+      flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+      padding:8px 12px;border-radius:10px;background:#0f172a;color:#fff;
+      text-decoration:none;font-size:13.5px;font-weight:700;transition:background .15s;
+    }
+    .open-btn:hover{background:var(--brand);}
+    .copy-btn{
+      padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;
+      color:#334155;font-size:13px;cursor:pointer;transition:all .15s;
+    }
+    .copy-btn:hover{background:#f8fafc;border-color:#94a3b8;}
+
+    .empty{text-align:center;padding:36px 16px;color:var(--muted);background:#fff;border-radius:var(--radius);border:1px dashed #cbd5e1;}
+    footer{margin-top:34px;text-align:center;font-size:12.5px;color:var(--muted);}
+    .toast{
+      position:fixed;left:50%;bottom:20px;transform:translateX(-50%);
+      background:#0f172a;color:#fff;padding:9px 16px;border-radius:999px;
+      font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(15,23,42,.25);
+      opacity:0;pointer-events:none;transition:opacity .2s;z-index:9999;
+    }
+    .toast.show{opacity:1;}
+  </style>
+</head>
+<body data-yv-portal="1">
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="brand-mark">燕</div>
+          <div>
+            <h1 class="brand-title">Cổng Bài Ôn Tập · Tiếng Trung Yến Vũ</h1>
+            <p class="brand-sub">Lưu 1 link duy nhất · Nhập Mã HS 1 lần dùng chung cho tất cả các bài học</p>
+          </div>
+        </div>
+        <a class="hub-link" href="https://tiengtrungyenvu-hub.netlify.app/" target="_blank" rel="noopener">📘 Sổ bài tập Trung tâm ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="wrap">
+      <section class="profile-card" aria-label="Thông tin học viên">
+        <div class="profile-head">
+          <h2>🔑 Thông tin học viên (tự nhớ cho mọi bài)</h2>
+          <span class="small" id="catalog-summary">Đang tải danh mục bài học…</span>
+        </div>
+        <div class="profile-form">
+          <input id="p-ma" class="inp inp-code" type="text" placeholder="Mã HS (VD: K2631-01)" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <input id="p-name" class="inp" type="text" placeholder="Họ tên học viên...">
+          <select id="p-lop" class="inp">
+            <option value="">Trình độ...</option>
+            <option value="HSK1">HSK1</option>
+            <option value="HSK2">HSK2</option>
+            <option value="HSK3">HSK3</option>
+            <option value="HSK4">HSK4</option>
+            <option value="HSK5">HSK5</option>
+            <option value="HSK6">HSK6</option>
+          </select>
+          <button id="p-check-btn" class="btn-primary" type="button">✓ Xác nhận mã</button>
+        </div>
+        <div id="p-status" class="status-bar" aria-live="polite"></div>
+      </section>
+
+      <div class="controls">
+        <div class="tabs" id="group-tabs"></div>
+        <div class="search-box">
+          <input id="q-search" class="inp" type="search" placeholder="Tìm bài, chữ Hán (VD: 机场, Bài 6)...">
+        </div>
+      </div>
+
+      <div id="catalog-root"></div>
+
+      <footer>
+        Tiếng Trung Yến Vũ · Kho bài ôn tập trực tuyến · Mọi kết quả nộp bài tự động đồng bộ theo <b>Mã HS</b> về Sổ bài tập.
+      </footer>
+    </div>
+  </main>
+
+  <div id="yv-toast" class="toast"></div>
+
+  <script src="./shared/yenvu-sync.js"></script>
+  <script src="./shared/catalog-data.js"></script>
+  <script>
+    (function () {
+      var S = window.YenVuSync;
+      var maEl = document.getElementById('p-ma');
+      var nameEl = document.getElementById('p-name');
+      var lopEl = document.getElementById('p-lop');
+      var checkBtn = document.getElementById('p-check-btn');
+      var statusEl = document.getElementById('p-status');
+      var tabsEl = document.getElementById('group-tabs');
+      var rootEl = document.getElementById('catalog-root');
+      var searchEl = document.getElementById('q-search');
+      var summaryEl = document.getElementById('catalog-summary');
+      var toastEl = document.getElementById('yv-toast');
+
+      var activeGroup = 'all';
+      var catalog = window.__YENVU_CATALOG__ || null;
+      var toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function buildLessonHref(file) {
+        var ma = S.normCode(maEl.value);
+        return './' + file + (ma ? '?ma=' + encodeURIComponent(ma) : '');
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('📋 Đã copy ' + label);
+          }).catch(function () {
+            window.prompt('Copy đường dẫn:', text);
+          });
+        } else {
+          window.prompt('Copy đường dẫn:', text);
+        }
+      }
+
+      function renderStatus(res) {
+        statusEl.className = 'status-bar';
+        if (!res || res.state === 'empty') {
+          statusEl.innerHTML = '';
+          return;
+        }
+        var shareBtn = '';
+        if (res.ma && S.isStrictStudentCode(res.ma)) {
+          shareBtn = '<button type="button" class="btn-ghost" id="copy-portal-link">📋 Copy link cổng gắn sẵn ' + esc(res.ma) + '</button>';
+        }
+        if (res.state === 'checking') {
+          statusEl.classList.add('show', 'status-wait');
+          statusEl.innerHTML = '<span>⏳ Đang kiểm tra mã <b>' + esc(res.ma) + '</b> với Sổ bài tập…</span>';
+        } else if (res.state === 'ok') {
+          statusEl.classList.add('show', 'status-ok');
+          statusEl.innerHTML = '<span>✅ <b>Đúng học viên: ' + esc(res.ten || res.ma) + '</b> (' + esc(res.ma) + ') — đã tự lưu cho mọi bài học!</span>' + shareBtn;
+        } else if (res.state === 'invalid') {
+          statusEl.classList.add('show', 'status-bad');
+          statusEl.innerHTML = '<span>⚠️ <b>' + esc(res.loi) + '</b></span>';
+        } else if (res.state === 'format') {
+          statusEl.classList.add('show', 'status-warn');
+          statusEl.innerHTML = '<span>⚠️ ' + esc(res.loi) + '</span>';
+        } else {
+          statusEl.classList.add('show', 'status-wait');
+          statusEl.innerHTML = '<span>📶 ' + esc(res.msg || 'Đã lưu mã trên máy — mở bài học sẽ tự điền sẵn.') + '</span>' + shareBtn;
+        }
+        var cbtn = document.getElementById('copy-portal-link');
+        if (cbtn) {
+          cbtn.onclick = function () {
+            var base = window.location.href.split('?')[0].split('#')[0];
+            copyText(base + '?ma=' + encodeURIComponent(res.ma), 'link cổng cho ' + res.ma);
+          };
+        }
+      }
+
+      function runCheck(forceFresh) {
+        var ma = S.normCode(maEl.value);
+        maEl.value = ma;
+        S.saveProfile({ ma: ma, name: nameEl.value, lop: lopEl.value });
+        renderCatalog();
+        if (!ma) {
+          renderStatus({ state: 'empty' });
+          return;
+        }
+        if (S.isStrictStudentCode(ma)) renderStatus({ state: 'checking', ma: ma });
+        S.verifyCode(ma, !!forceFresh).then(function (res) {
+          renderStatus(res);
+          if (res.state === 'ok') {
+            maEl.value = res.ma;
+            S.saveProfile({ ma: res.ma, verifiedName: res.ten, verifiedMa: res.ma });
+            renderCatalog();
+          }
+        });
+      }
+
+      function renderTabs() {
+        if (!catalog) return;
+        var counts = { all: catalog.items.length };
+        catalog.items.forEach(function (it) { counts[it.group] = (counts[it.group] || 0) + 1; });
+        var html = '<button type="button" class="tab' + (activeGroup === 'all' ? ' active' : '') + '" data-g="all">Tất cả <span class="cnt">(' + counts.all + ')</span></button>';
+        catalog.groups.forEach(function (g) {
+          html += '<button type="button" class="tab' + (activeGroup === g.id ? ' active' : '') + '" data-g="' + esc(g.id) + '">' + esc(g.name) + ' <span class="cnt">(' + (counts[g.id] || 0) + ')</span></button>';
+        });
+        tabsEl.innerHTML = html;
+        tabsEl.querySelectorAll('.tab').forEach(function (b) {
+          b.onclick = function () {
+            activeGroup = b.dataset.g;
+            renderTabs();
+            renderCatalog();
+          };
+        });
+      }
+
+      function renderCatalog() {
+        if (!catalog) return;
+        summaryEl.textContent = catalog.totalLessons + ' bài học · Cập nhật ' + catalog.generatedAt;
+        var q = (searchEl.value || '').trim().toLowerCase();
+        var visibleGroups = activeGroup === 'all'
+          ? catalog.groups
+          : catalog.groups.filter(function (g) { return g.id === activeGroup; });
+
+        var sectionsHtml = '';
+        var totalShown = 0;
+
+        visibleGroups.forEach(function (g) {
+          var items = catalog.items.filter(function (it) {
+            if (it.group !== g.id) return false;
+            if (!q) return true;
+            var hay = (it.label + ' ' + it.title + ' ' + g.name + ' ' + it.file).toLowerCase();
+            return hay.indexOf(q) >= 0;
+          });
+          if (!items.length) return;
+          totalShown += items.length;
+
+          var cards = items.map(function (it) {
+            var href = buildLessonHref(it.file);
+            var pills = '';
+            if (it.mode === 'native_code' || it.mode === 'upgraded_code') {
+              pills += '<span class="pill pill-ok">✓ Nộp điểm · Mã HS</span>';
+            } else {
+              pills += '<span class="pill pill-prac">🎧 Tự luyện / Trò chơi</span>';
+            }
+            if (it.uxGuard) {
+              pills += '<span class="pill pill-ux">💾 Lưu tiến độ 3 lớp</span>';
+            }
+            var tagText = g.id === 'bo-tro' ? g.badge : (g.badge + ' · ' + it.label);
+            return (
+              '<article class="card">' +
+                '<div>' +
+                  '<div class="card-top"><span class="lesson-tag">' + esc(tagText) + '</span></div>' +
+                  '<h4 class="card-title">' + esc(it.title) + '</h4>' +
+                  '<div class="card-meta">' + pills + '</div>' +
+                '</div>' +
+                '<div class="card-actions">' +
+                  '<a class="open-btn" href="' + esc(href) + '">Vào học ngay →</a>' +
+                  '<button type="button" class="copy-btn" data-file="' + esc(it.file) + '" title="Copy link giao bài này">📋</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }).join('');
+
+          sectionsHtml +=
+            '<section class="section">' +
+              '<div class="section-head"><h3>' + esc(g.name) + '</h3><span>' + esc(g.sub) + '</span></div>' +
+              '<div class="grid">' + cards + '</div>' +
+            '</section>';
+        });
+
+        rootEl.innerHTML = totalShown
+          ? sectionsHtml
+          : '<div class="empty">Không tìm thấy bài học nào khớp từ khoá “' + esc(q) + '”.</div>';
+
+        rootEl.querySelectorAll('.copy-btn').forEach(function (btn) {
+          btn.onclick = function () {
+            var base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
+            if (!base.endsWith('/')) base += '/';
+            var ma = S.normCode(maEl.value);
+            var url = base + btn.dataset.file + (ma ? '?ma=' + encodeURIComponent(ma) : '');
+            copyText(url, 'link bài học' + (ma ? ' (' + ma + ')' : ''));
+          };
+        });
+      }
+
+      /* Khởi tạo từ hồ sơ dùng chung */
+      var p = S.readProfile();
+      maEl.value = p.ma || '';
+      nameEl.value = p.name || '';
+      lopEl.value = p.lop || '';
+
+      checkBtn.onclick = function () { runCheck(true); };
+      maEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') runCheck(true); });
+      maEl.addEventListener('blur', function () { if (maEl.value.trim()) runCheck(false); });
+      nameEl.addEventListener('input', function () { S.saveProfile({ name: nameEl.value }); });
+      lopEl.addEventListener('change', function () { S.saveProfile({ lop: lopEl.value }); });
+      searchEl.addEventListener('input', renderCatalog);
+
+      if (catalog) {
+        renderTabs();
+        renderCatalog();
+      } else {
+        fetch('./shared/catalog.json').then(function (r) { return r.json(); }).then(function (data) {
+          catalog = data;
+          renderTabs();
+          renderCatalog();
+        });
+      }
+
+      if (maEl.value) runCheck(false);
+    })();
+  </script>
+</body>
+</html>
